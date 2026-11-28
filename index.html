@@ -39,3 +39,1560 @@
       --primary: #3b82f6;
       --primary-hover: #60a5fa;
       --primary-soft: rgba(59, 130, 246, 0.15);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0284c7 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .school-info h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .school-info .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .credits-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      color: #ecfdf5;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .save-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .save-status.saving .save-dot {
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+    }
+
+    .quick-toggles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { filter: brightness(1.08); }
+
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-warning:hover { filter: brightness(1.08); }
+
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { filter: brightness(1.08); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-2); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+    }
+
+    /* Multi-Sheet Bar */
+    .sheets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-selector-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .sheet-select {
+      min-width: 220px;
+      font-weight: 700;
+    }
+
+    /* Form Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field input {
+      width: 100%;
+    }
+
+    .max-total-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    /* Edit Banner */
+    .edit-banner {
+      display: none;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .edit-banner.active {
+      display: flex;
+    }
+
+    /* Stats Summary */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-box .num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background: var(--surface-2);
+    }
+
+    th, td {
+      padding: 11px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    th small {
+      display: block;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.76rem;
+    }
+
+    td.student-name {
+      text-align: right;
+      font-weight: 700;
+      min-width: 180px;
+    }
+
+    tbody tr:hover {
+      background: var(--primary-soft);
+    }
+
+    tbody tr.editing-row {
+      background: var(--warning-soft);
+    }
+
+    .grade-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .g-excellent { background: #dcfce7; color: #166534; }
+    .g-verygood { background: #dbeafe; color: #1e40af; }
+    .g-good { background: #fef3c7; color: #92400e; }
+    .g-pass { background: #ffedd5; color: #9a3412; }
+    .g-weak { background: #fee2e2; color: #991b1b; }
+
+    .row-actions {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Modal for Student Slip */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .slip-card {
+      border: 2px solid #1e3a8a;
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .slip-header {
+      text-align: center;
+      border-bottom: 1px dashed #94a3b8;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .slip-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: unset;
+      margin: 10px 0;
+    }
+
+    .slip-table th, .slip-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      color: #0f172a;
+    }
+
+    .slip-table th {
+      background: #eff6ff;
+    }
+
+    /* Official Print Header & Footer (hidden on screen) */
+    .print-only-header, .print-only-footer {
+      display: none;
+    }
+
+    footer.app-footer {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Print Rules */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0;
+      }
+      .no-print, .top-header, .stats-grid, .toolbar, .app-footer {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-only-header {
+        display: block !important;
+        border: 2px solid #000;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+      }
+      .print-header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+      }
+      .print-meta {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+      .table-wrap {
+        border: 1px solid #000;
+        overflow: visible;
+      }
+      table {
+        min-width: unset;
+        font-size: 0.85rem;
+      }
+      th, td {
+        border: 1px solid #000 !important;
+        color: #000 !important;
+        padding: 6px 8px;
+      }
+      th small { color: #000 !important; }
+      .print-only-footer {
+        display: flex !important;
+        justify-content: space-between;
+        margin-top: 28px;
+        padding: 0 20px;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+      .sig-box {
+        text-align: center;
+        min-width: 180px;
+      }
+      .sig-line {
+        margin-top: 34px;
+        border-top: 1px dotted #000;
+        padding-top: 4px;
+      }
+
+      /* Single Student Slip Print Mode */
+      body.printing-slip .container {
+        display: none !important;
+      }
+      body.printing-slip .modal-backdrop {
+        position: static;
+        background: #fff;
+        padding: 0;
+        display: block !important;
+      }
+      body.printing-slip .modal-box {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        padding: 0;
+      }
+      body.printing-slip .modal-actions {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="school-info">
+        <h1>مدرسة عمر بن الخطاب الثانوية المشتركة</h1>
+        <div class="subtitle">نظام رصد ومتابعة درجات أعمال السنة والتقييم المستمر</div>
+        <div class="credits-badges">
+          <span class="badge">تحت إشراف: أ/ إيمان بغدادي</span>
+          <span class="badge">تصميم وتطوير الطالب: عبدالرحمن الأدهم</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="saveStatus" class="save-status" title="يتم حفظ جميع التغييرات تلقائيًا في المتصفح">
+          <span class="save-dot"></span>
+          <span id="saveStatusText">تم الحفظ تلقائيًا</span>
+        </div>
+        <div class="quick-toggles">
+          <button type="button" class="btn btn-glass btn-sm" onclick="toggleTheme()" id="themeBtn">🌙 الوضع الليلي</button>
+          <button type="button" class="btn btn-glass btn-sm" onclick="exportBackupJSON()">💾 نسخة احتياطية</button>
+          <button type="button" class="btn btn-glass btn-sm" onclick="document.getElementById('importFile').click()">📂 استعادة نسخة</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Multi-Sheet / Class Manager -->
+    <section class="card no-print">
+      <div class="sheets-bar">
+        <div class="sheet-selector-group">
+          <label for="sheetSelect" style="font-weight:800;">📚 الكشف الحالي:</label>
+          <select id="sheetSelect" class="sheet-select" onchange="switchSheet(this.value)"></select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="createNewSheet()">+ كشف / فصل جديد</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="renameCurrentSheet()">✏️ إعادة تسمية</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="duplicateCurrentSheet()">📋 نسخ الكشف</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentSheet()">🗑️ حذف الكشف</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sheet Metadata & Max Grades -->
+    <section class="card no-print">
+      <div class="card-header">
+        <div class="card-title">📋 بيانات الكشف وتوزيع الدرجات العظمى</div>
+        <div class="max-total-pill">المجموع الكلي: <span id="maxTotalDisplay">100</span> درجة</div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="field">
+          <label for="metaSubject">اسم المادة</label>
+          <input type="text" id="metaSubject" placeholder="مثال: البرمجة والذكاء الاصطناعي / اللغة العربية" oninput="updateMeta()" />
+        </div>
+        <div class="field">
+          <label for="metaClass">الصف / الفصل</label>
+          <input type="text" id="metaClass" placeholder="مثال: الصف الأول الثانوي - فصل 1/1" oninput="updateMeta()" />
+        </div>
+        <div class="field">
+          <label for="metaPeriod">الشهر / الفترة الدراسية</label>
+          <input type="text" id="metaPeriod" placeholder="مثال: شهر نوفمبر 2026 / الفصل الدراسي الأول" oninput="updateMeta()" />
+        </div>
+      </div>
+
+      <div class="grid-6">
+        <div class="field">
+          <label for="maxNotebook">عظمى الكراسة</label>
+          <input type="number" id="maxNotebook" min="0" step="0.5" oninput="updateMaxGrades()" />
+        </div>
+        <div class="field">
+          <label for="maxHomework">عظمى الواجب</label>
+          <input type="number" id="maxHomework" min="0" step="0.5" oninput="updateMaxGrades()" />
+        </div>
+        <div class="field">
+          <label for="maxBehavior">عظمى السلوك</label>
+          <input type="number" id="maxBehavior" min="0" step="0.5" oninput="updateMaxGrades()" />
+        </div>
+        <div class="field">
+          <label for="maxAttendance">عظمى الحضور</label>
+          <input type="number" id="maxAttendance" min="0" step="0.5" oninput="updateMaxGrades()" />
+        </div>
+        <div class="field">
+          <label for="maxEvaluations">عظمى التقييمات</label>
+          <input type="number" id="maxEvaluations" min="0" step="0.5" oninput="updateMaxGrades()" />
+        </div>
+        <div class="field">
+          <label for="maxMonthly">عظمى الامتحانات الشهرية</label>
+          <input type="number" id="maxMonthly" min="0" step="0.5" oninput="updateMaxGrades()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Add / Edit Student Form -->
+    <section class="card no-print" id="studentFormCard">
+      <div class="card-header">
+        <div class="card-title" id="formTitle">➕ إضافة طالب جديد للكشف</div>
+      </div>
+
+      <div class="edit-banner" id="editBanner">
+        <span>✏️ وضع التعديل: جاري تعديل درجات الطالب (<span id="editingStudentName"></span>)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="cancelEdit()">إلغاء التعديل</button>
+      </div>
+
+      <form id="studentForm" onsubmit="handleStudentSubmit(event)">
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div class="field" style="grid-column: span 2;">
+            <label for="studentName">اسم الطالب رباعي *</label>
+            <input type="text" id="studentName" required placeholder="أدخل اسم الطالب..." />
+          </div>
+          <div class="field">
+            <label for="studentNotes">ملاحظات (اختياري)</label>
+            <input type="text" id="studentNotes" placeholder="مثال: متفوق / يحتاج متابعة..." />
+          </div>
+        </div>
+
+        <div class="grid-6" style="margin-bottom: 14px;">
+          <div class="field">
+            <label for="inNotebook">الكراسة <span id="lblMaxNotebook"></span></label>
+            <input type="number" id="inNotebook" min="0" step="0.5" required />
+          </div>
+          <div class="field">
+            <label for="inHomework">الواجب <span id="lblMaxHomework"></span></label>
+            <input type="number" id="inHomework" min="0" step="0.5" required />
+          </div>
+          <div class="field">
+            <label for="inBehavior">السلوك <span id="lblMaxBehavior"></span></label>
+            <input type="number" id="inBehavior" min="0" step="0.5" required />
+          </div>
+          <div class="field">
+            <label for="inAttendance">الحضور <span id="lblMaxAttendance"></span></label>
+            <input type="number" id="inAttendance" min="0" step="0.5" required />
+          </div>
+          <div class="field">
+            <label for="inEvaluations">التقييمات <span id="lblMaxEvaluations"></span></label>
+            <input type="number" id="inEvaluations" min="0" step="0.5" required />
+          </div>
+          <div class="field">
+            <label for="inMonthly">الامتحانات الشهرية <span id="lblMaxMonthly"></span></label>
+            <input type="number" id="inMonthly" min="0" step="0.5" required />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" id="submitBtn">✅ إضافة الطالب وحفظ</button>
+          <button type="button" class="btn btn-outline" onclick="fillFullMarks()">⭐ تعبئة الدرجة النهائية تلقائيًا</button>
+          <button type="reset" class="btn btn-outline" onclick="cancelEdit()">تفريغ الخانات</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Grade Distribution Stats -->
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-box">
+        <div class="num" id="statCount" style="color:var(--primary)">0</div>
+        <div class="lbl">إجمالي الطلاب</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statAvg" style="color:var(--accent)">0%</div>
+        <div class="lbl">متوسط الفصل</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statExc" style="color:#16a34a">0</div>
+        <div class="lbl">ممتاز (85%+)</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statVg" style="color:#2563eb">0</div>
+        <div class="lbl">جيد جدًا (75%+)</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statGood" style="color:#d97706">0</div>
+        <div class="lbl">جيد / مقبول</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statWeak" style="color:#dc2626">0</div>
+        <div class="lbl">يحتاج متابعة (&lt;50%)</div>
+      </div>
+    </section>
+
+    <!-- Main Grades Table Card -->
+    <section class="card">
+      <!-- Official Print Header -->
+      <div class="print-only-header">
+        <div class="print-header-top">
+          <div>
+            <strong>مديرية التربية والتعليم</strong><br>
+            <strong>مدرسة عمر بن الخطاب الثانوية المشتركة</strong>
+          </div>
+          <div style="text-align:center;">
+            <strong style="font-size:1.15rem;">كشف رصد درجات أعمال السنة</strong><br>
+            <span>تحت إشراف: أ/ إيمان بغدادي</span>
+          </div>
+          <div style="text-align:left;">
+            <span>تاريخ الطباعة: <span id="printDate"></span></span><br>
+            <small>إعداد الطالب: عبدالرحمن الأدهم</small>
+          </div>
+        </div>
+        <div class="print-meta">
+          <span>المادة: <span id="printSubject">—</span></span>
+          <span>الصف / الفصل: <span id="printClass">—</span></span>
+          <span>الفترة / الشهر: <span id="printPeriod">—</span></span>
+          <span>النهاية العظمى: <span id="printMaxTotal">100</span></span>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar no-print">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="🔍 ابحث باسم الطالب..." oninput="renderTable()" />
+          <select id="filterGrade" onchange="renderTable()">
+            <option value="all">كل التقديرات</option>
+            <option value="excellent">ممتاز</option>
+            <option value="verygood">جيد جدًا</option>
+            <option value="good">جيد</option>
+            <option value="pass">مقبول</option>
+            <option value="weak">يحتاج متابعة</option>
+          </select>
+          <select id="sortBy" onchange="renderTable()">
+            <option value="default">الترتيب: حسب الإضافة</option>
+            <option value="alpha">الترتيب: أبجدي (أ - ي)</option>
+            <option value="desc">الترتيب: الأعلى مجموعًا</option>
+            <option value="asc">الترتيب: الأقل مجموعًا</option>
+          </select>
+        </div>
+
+        <div class="export-actions">
+          <button type="button" class="btn btn-success btn-sm" onclick="exportExcelCSV()">📊 تصدير Excel (CSV)</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="printFullSheet()">🖨️ طباعة الكشف الرسمي</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearAllStudents()">🗑️ مسح طلاب الكشف</button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>اسم الطالب</th>
+              <th>الكراسة<small id="thNotebook"></small></th>
+              <th>الواجب<small id="thHomework"></small></th>
+              <th>السلوك<small id="thBehavior"></small></th>
+              <th>الحضور<small id="thAttendance"></small></th>
+              <th>التقييمات<small id="thEvaluations"></small></th>
+              <th>الامتحانات الشهرية<small id="thMonthly"></small></th>
+              <th>المجموع<small id="thTotal"></small></th>
+              <th>النسبة</th>
+              <th>التقدير</th>
+              <th>ملاحظات</th>
+              <th class="no-print">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Official Print Signatures -->
+      <div class="print-only-footer">
+        <div class="sig-box">
+          <div>معلم المادة</div>
+          <div class="sig-line">التوقيع</div>
+        </div>
+        <div class="sig-box">
+          <div>مشرف المادة (أ/ إيمان بغدادي)</div>
+          <div class="sig-line">التوقيع</div>
+        </div>
+        <div class="sig-box">
+          <div>يعتمد / مدير المدرسة</div>
+          <div class="sig-line">الختم والتوقيع</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      مدرسة عمر بن الخطاب الثانوية المشتركة &bull; تحت إشراف: أ/ إيمان بغدادي &bull; تصميم وتنفيذ الطالب: عبدالرحمن الأدهم
+    </footer>
+  </div>
+
+  <!-- Student Individual Report Modal -->
+  <div class="modal-backdrop" id="slipModal" onclick="if(event.target===this) closeSlipModal()">
+    <div class="modal-box">
+      <div id="slipContent" class="slip-card"></div>
+      <div class="modal-actions" style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="printSingleSlip()">🖨️ طباعة بطاقة الطالب</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSlipModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'omar_school_grades_v2';
+    let editingStudentId = null;
+    let saveTimer = null;
+
+    function createDefaultSheet(name = 'الكشف الأول - أولى ثانوي') {
+      return {
+        id: 'sheet_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        meta: {
+          subject: '',
+          className: '',
+          period: ''
+        },
+        maxGrades: {
+          notebook: 15,
+          homework: 15,
+          behavior: 10,
+          attendance: 10,
+          evaluations: 20,
+          monthly: 30
+        },
+        students: []
+      };
+    }
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.sheets) && parsed.sheets.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to read localStorage:', e);
+      }
+      const initial = createDefaultSheet();
+      return {
+        theme: 'light',
+        activeSheetId: initial.id,
+        sheets: [initial]
+      };
+    }
+
+    function saveState(instant = false) {
+      const statusEl = document.getElementById('saveStatus');
+      const statusText = document.getElementById('saveStatusText');
+      if (statusEl && statusText) {
+        statusEl.classList.add('saving');
+        statusText.textContent = 'جاري الحفظ...';
+      }
+
+      const commit = () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          if (statusEl && statusText) {
+            statusEl.classList.remove('saving');
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            statusText.textContent = `تم الحفظ تلقائيًا (${timeStr})`;
+          }
+        } catch (e) {
+          if (statusText) statusText.textContent = 'تعذر الحفظ في المتصفح';
+        }
+      };
+
+      clearTimeout(saveTimer);
+      if (instant) {
+        commit();
+      } else {
+        saveTimer = setTimeout(commit, 150);
+      }
+    }
+
+    window.addEventListener('beforeunload', () => saveState(true));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveState(true);
+    });
+
+    function getActiveSheet() {
+      let sheet = appState.sheets.find(s => s.id === appState.activeSheetId);
+      if (!sheet) {
+        sheet = appState.sheets[0];
+        appState.activeSheetId = sheet.id;
+      }
+      if (typeof sheet.maxGrades.behavior !== 'number') {
+        sheet.maxGrades.behavior = 10;
+      }
+      return sheet;
+    }
+
+    function applyTheme() {
+      const isDark = appState.theme === 'dark';
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState(true);
+    }
+
+    function renderSheetSelector() {
+      const select = document.getElementById('sheetSelect');
+      select.innerHTML = '';
+      appState.sheets.forEach(sheet => {
+        const opt = document.createElement('option');
+        opt.value = sheet.id;
+        opt.textContent = `${sheet.name} (${sheet.students.length} طالب)`;
+        if (sheet.id === appState.activeSheetId) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function switchSheet(sheetId) {
+      cancelEdit();
+      appState.activeSheetId = sheetId;
+      saveState(true);
+      loadActiveSheetIntoUI();
+    }
+
+    function createNewSheet() {
+      const name = prompt('أدخل اسم الكشف أو الفصل الجديد (مثال: أولى ثانوي 1/2 - نوفمبر):');
+      if (!name || !name.trim()) return;
+      const newSheet = createDefaultSheet(name.trim());
+      const current = getActiveSheet();
+      newSheet.maxGrades = { ...current.maxGrades };
+      newSheet.meta.subject = current.meta.subject;
+      appState.sheets.push(newSheet);
+      appState.activeSheetId = newSheet.id;
+      cancelEdit();
+      saveState(true);
+      loadActiveSheetIntoUI();
+    }
+
+    function renameCurrentSheet() {
+      const sheet = getActiveSheet();
+      const newName = prompt('أدخل الاسم الجديد للكشف:', sheet.name);
+      if (!newName || !newName.trim()) return;
+      sheet.name = newName.trim();
+      saveState(true);
+      renderSheetSelector();
+    }
+
+    function duplicateCurrentSheet() {
+      const current = getActiveSheet();
+      const newName = prompt('أدخل اسم النسخة الجديدة من الكشف:', current.name + ' (نسخة)');
+      if (!newName || !newName.trim()) return;
+      const copy = JSON.parse(JSON.stringify(current));
+      copy.id = 'sheet_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      copy.name = newName.trim();
+      appState.sheets.push(copy);
+      appState.activeSheetId = copy.id;
+      cancelEdit();
+      saveState(true);
+      loadActiveSheetIntoUI();
+    }
+
+    function deleteCurrentSheet() {
+      if (appState.sheets.length <= 1) {
+        alert('لا يمكن حذف الكشف الوحيد. يمكنك مسح طلابه أو إعادة تسميته.');
+        return;
+      }
+      const current = getActiveSheet();
+      if (!confirm(`هل أنت متأكد من حذف "${current.name}" نهائيًا؟`)) return;
+      appState.sheets = appState.sheets.filter(s => s.id !== current.id);
+      appState.activeSheetId = appState.sheets[0].id;
+      cancelEdit();
+      saveState(true);
+      loadActiveSheetIntoUI();
+    }
+
+    function loadActiveSheetIntoUI() {
+      const sheet = getActiveSheet();
+      renderSheetSelector();
+
+      document.getElementById('metaSubject').value = sheet.meta.subject || '';
+      document.getElementById('metaClass').value = sheet.meta.className || '';
+      document.getElementById('metaPeriod').value = sheet.meta.period || '';
+
+      document.getElementById('maxNotebook').value = sheet.maxGrades.notebook;
+      document.getElementById('maxHomework').value = sheet.maxGrades.homework;
+      document.getElementById('maxBehavior').value = sheet.maxGrades.behavior;
+      document.getElementById('maxAttendance').value = sheet.maxGrades.attendance;
+      document.getElementById('maxEvaluations').value = sheet.maxGrades.evaluations;
+      document.getElementById('maxMonthly').value = sheet.maxGrades.monthly;
+
+      syncMaxLabels();
+      renderTable();
+    }
+
+    function updateMeta() {
+      const sheet = getActiveSheet();
+      sheet.meta.subject = document.getElementById('metaSubject').value;
+      sheet.meta.className = document.getElementById('metaClass').value;
+      sheet.meta.period = document.getElementById('metaPeriod').value;
+      saveState();
+    }
+
+    function getMaxTotal(mg) {
+      return (
+        (Number(mg.notebook) || 0) +
+        (Number(mg.homework) || 0) +
+        (Number(mg.behavior) || 0) +
+        (Number(mg.attendance) || 0) +
+        (Number(mg.evaluations) || 0) +
+        (Number(mg.monthly) || 0)
+      );
+    }
+
+    function syncMaxLabels() {
+      const mg = getActiveSheet().maxGrades;
+      const total = getMaxTotal(mg);
+
+      document.getElementById('maxTotalDisplay').textContent = total;
+      document.getElementById('lblMaxNotebook').textContent = `(من ${mg.notebook})`;
+      document.getElementById('lblMaxHomework').textContent = `(من ${mg.homework})`;
+      document.getElementById('lblMaxBehavior').textContent = `(من ${mg.behavior})`;
+      document.getElementById('lblMaxAttendance').textContent = `(من ${mg.attendance})`;
+      document.getElementById('lblMaxEvaluations').textContent = `(من ${mg.evaluations})`;
+      document.getElementById('lblMaxMonthly').textContent = `(من ${mg.monthly})`;
+
+      document.getElementById('thNotebook').textContent = `(${mg.notebook})`;
+      document.getElementById('thHomework').textContent = `(${mg.homework})`;
+      document.getElementById('thBehavior').textContent = `(${mg.behavior})`;
+      document.getElementById('thAttendance').textContent = `(${mg.attendance})`;
+      document.getElementById('thEvaluations').textContent = `(${mg.evaluations})`;
+      document.getElementById('thMonthly').textContent = `(${mg.monthly})`;
+      document.getElementById('thTotal').textContent = `(${total})`;
+
+      document.getElementById('inNotebook').max = mg.notebook;
+      document.getElementById('inHomework').max = mg.homework;
+      document.getElementById('inBehavior').max = mg.behavior;
+      document.getElementById('inAttendance').max = mg.attendance;
+      document.getElementById('inEvaluations').max = mg.evaluations;
+      document.getElementById('inMonthly').max = mg.monthly;
+    }
+
+    function updateMaxGrades() {
+      const sheet = getActiveSheet();
+      sheet.maxGrades = {
+        notebook: Math.max(0, parseFloat(document.getElementById('maxNotebook').value) || 0),
+        homework: Math.max(0, parseFloat(document.getElementById('maxHomework').value) || 0),
+        behavior: Math.max(0, parseFloat(document.getElementById('maxBehavior').value) || 0),
+        attendance: Math.max(0, parseFloat(document.getElementById('maxAttendance').value) || 0),
+        evaluations: Math.max(0, parseFloat(document.getElementById('maxEvaluations').value) || 0),
+        monthly: Math.max(0, parseFloat(document.getElementById('maxMonthly').value) || 0)
+      };
+      syncMaxLabels();
+      saveState();
+      renderTable();
+    }
+
+    function fillFullMarks() {
+      const mg = getActiveSheet().maxGrades;
+      document.getElementById('inNotebook').value = mg.notebook;
+      document.getElementById('inHomework').value = mg.homework;
+      document.getElementById('inBehavior').value = mg.behavior;
+      document.getElementById('inAttendance').value = mg.attendance;
+      document.getElementById('inEvaluations').value = mg.evaluations;
+      document.getElementById('inMonthly').value = mg.monthly;
+    }
+
+    function handleStudentSubmit(e) {
+      e.preventDefault();
+      const sheet = getActiveSheet();
+      const mg = sheet.maxGrades;
+
+      const name = document.getElementById('studentName').value.trim();
+      if (!name) return;
+
+      const grades = {
+        notebook: parseFloat(document.getElementById('inNotebook').value) || 0,
+        homework: parseFloat(document.getElementById('inHomework').value) || 0,
+        behavior: parseFloat(document.getElementById('inBehavior').value) || 0,
+        attendance: parseFloat(document.getElementById('inAttendance').value) || 0,
+        evaluations: parseFloat(document.getElementById('inEvaluations').value) || 0,
+        monthly: parseFloat(document.getElementById('inMonthly').value) || 0
+      };
+
+      const checks = [
+        ['الكراسة', grades.notebook, mg.notebook],
+        ['الواجب', grades.homework, mg.homework],
+        ['السلوك', grades.behavior, mg.behavior],
+        ['الحضور', grades.attendance, mg.attendance],
+        ['التقييمات', grades.evaluations, mg.evaluations],
+        ['الامتحانات الشهرية', grades.monthly, mg.monthly]
+      ];
+      for (const [label, val, max] of checks) {
+        if (val < 0 || val > max) {
+          alert(`خطأ: درجة "${label}" (${val}) يجب أن تكون بين 0 و ${max}.`);
+          return;
+        }
+      }
+
+      const notes = document.getElementById('studentNotes').value.trim();
+
+      if (editingStudentId) {
+        const idx = sheet.students.findIndex(s => s.id === editingStudentId);
+        if (idx !== -1) {
+          sheet.students[idx] = {
+            ...sheet.students[idx],
+            name,
+            notes,
+            ...grades
+          };
+        }
+        cancelEdit();
+      } else {
+        sheet.students.push({
+          id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name,
+          notes,
+          ...grades
+        });
+        document.getElementById('studentForm').reset();
+      }
+
+      saveState(true);
+      renderSheetSelector();
+      renderTable();
+      document.getElementById('studentName').focus();
+    }
+
+    function startEditStudent(id) {
+      const sheet = getActiveSheet();
+      const st = sheet.students.find(s => s.id === id);
+      if (!st) return;
+
+      editingStudentId = id;
+      document.getElementById('studentName').value = st.name;
+      document.getElementById('studentNotes').value = st.notes || '';
+      document.getElementById('inNotebook').value = st.notebook;
+      document.getElementById('inHomework').value = st.homework;
+      document.getElementById('inBehavior').value = st.behavior ?? 0;
+      document.getElementById('inAttendance').value = st.attendance;
+      document.getElementById('inEvaluations').value = st.evaluations;
+      document.getElementById('inMonthly').value = st.monthly;
+
+      document.getElementById('editBanner').classList.add('active');
+      document.getElementById('editingStudentName').textContent = st.name;
+      document.getElementById('formTitle').textContent = '✏️ تعديل درجات طالب';
+      document.getElementById('submitBtn').textContent = '💾 حفظ التعديلات';
+
+      renderTable();
+      document.getElementById('studentFormCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancelEdit() {
+      editingStudentId = null;
+      const form = document.getElementById('studentForm');
+      if (form) form.reset();
+      document.getElementById('editBanner').classList.remove('active');
+      document.getElementById('formTitle').textContent = '➕ إضافة طالب جديد للكشف';
+      document.getElementById('submitBtn').textContent = '✅ إضافة الطالب وحفظ';
+      renderTable();
+    }
+
+    function deleteStudent(id) {
+      const sheet = getActiveSheet();
+      const st = sheet.students.find(s => s.id === id);
+      if (!st) return;
+      if (!confirm(`هل أنت متأكد من حذف الطالب "${st.name}"؟`)) return;
+      if (editingStudentId === id) cancelEdit();
+      sheet.students = sheet.students.filter(s => s.id !== id);
+      saveState(true);
+      renderSheetSelector();
+      renderTable();
+    }
+
+    function clearAllStudents() {
+      const sheet = getActiveSheet();
+      if (sheet.students.length === 0) {
+        alert('الكشف فارغ بالفعل.');
+        return;
+      }
+      if (!confirm(`تحذير: سيتم حذف جميع الطلاب (${sheet.students.length} طالب) من كشف "${sheet.name}". هل أنت متأكد؟`)) return;
+      cancelEdit();
+      sheet.students = [];
+      saveState(true);
+      renderSheetSelector();
+      renderTable();
+    }
+
+    function calcStudentMetrics(st, maxTotal) {
+      const total =
+        (Number(st.notebook) || 0) +
+        (Number(st.homework) || 0) +
+        (Number(st.behavior) || 0) +
+        (Number(st.attendance) || 0) +
+        (Number(st.evaluations) || 0) +
+        (Number(st.monthly) || 0);
+
+      const pct = maxTotal > 0 ? (total / maxTotal) * 100 : 0;
+
+      let key = 'weak';
+      let label = 'يحتاج متابعة';
+      let css = 'g-weak';
+
+      if (pct >= 85) { key = 'excellent'; label = 'ممتاز'; css = 'g-excellent'; }
+      else if (pct >= 75) { key = 'verygood'; label = 'جيد جدًا'; css = 'g-verygood'; }
+      else if (pct >= 65) { key = 'good'; label = 'جيد'; css = 'g-good'; }
+      else if (pct >= 50) { key = 'pass'; label = 'مقبول'; css = 'g-pass'; }
+
+      return { total: Number(total.toFixed(2)), pct: Number(pct.toFixed(1)), key, label, css };
+    }
+
+    function renderTable() {
+      const sheet = getActiveSheet();
+      const maxTotal = getMaxTotal(sheet.maxGrades);
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filter = document.getElementById('filterGrade').value;
+      const sortBy = document.getElementById('sortBy').value;
+
+      let sumPct = 0, exc = 0, vg = 0, goodPass = 0, weak = 0;
+      sheet.students.forEach(st => {
+        const m = calcStudentMetrics(st, maxTotal);
+        sumPct += m.pct;
+        if (m.key === 'excellent') exc++;
+        else if (m.key === 'verygood') vg++;
+        else if (m.key === 'good' || m.key === 'pass') goodPass++;
+        else weak++;
+      });
+
+      const count = sheet.students.length;
+      document.getElementById('statCount').textContent = count;
+      document.getElementById('statAvg').textContent = count > 0 ? (sumPct / count).toFixed(1) + '%' : '0%';
+      document.getElementById('statExc').textContent = exc;
+      document.getElementById('statVg').textContent = vg;
+      document.getElementById('statGood').textContent = goodPass;
+      document.getElementById('statWeak').textContent = weak;
+
+      let list = sheet.students.map(st => ({
+        ...st,
+        metrics: calcStudentMetrics(st, maxTotal)
+      }));
+
+      if (query) {
+        list = list.filter(st => st.name.toLowerCase().includes(query) || (st.notes && st.notes.toLowerCase().includes(query)));
+      }
+      if (filter !== 'all') {
+        list = list.filter(st => st.metrics.key === filter);
+      }
+
+      if (sortBy === 'alpha') {
+        list.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      } else if (sortBy === 'desc') {
+        list.sort((a, b) => b.metrics.total - a.metrics.total);
+      } else if (sortBy === 'asc') {
+        list.sort((a, b) => a.metrics.total - b.metrics.total);
+      }
+
+      const tbody = document.getElementById('studentsTbody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="13" class="empty-state">لا يوجد طلاب مطابقون للعرض حاليًا. أضف طلابًا من النموذج أعلاه ليتم حفظهم تلقائيًا.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((st, idx) => `
+        <tr class="${st.id === editingStudentId ? 'editing-row' : ''}">
+          <td>${idx + 1}</td>
+          <td class="student-name">${escapeHTML(st.name)}</td>
+          <td>${st.notebook}</td>
+          <td>${st.homework}</td>
+          <td>${st.behavior ?? 0}</td>
+          <td>${st.attendance}</td>
+          <td>${st.evaluations}</td>
+          <td>${st.monthly}</td>
+          <td><strong>${st.metrics.total}</strong> / ${maxTotal}</td>
+          <td><strong>${st.metrics.pct}%</strong></td>
+          <td><span class="grade-pill ${st.metrics.css}">${st.metrics.label}</span></td>
+          <td>${escapeHTML(st.notes || '—')}</td>
+          <td class="no-print">
+            <div class="row-actions">
+              <button type="button" class="btn btn-outline btn-sm" title="بطاقة الطالب" onclick="openStudentSlip('${st.id}')">🪪</button>
+              <button type="button" class="btn btn-warning btn-sm" title="تعديل الدرجات" onclick="startEditStudent('${st.id}')">✏️</button>
+              <button type="button" class="btn btn-danger btn-sm" title="حذف الطالب" onclick="deleteStudent('${st.id}')">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openStudentSlip(id) {
+      const sheet = getActiveSheet();
+      const st = sheet.students.find(s => s.id === id);
+      if (!st) return;
+      const mg = sheet.maxGrades;
+      const maxTotal = getMaxTotal(mg);
+      const m = calcStudentMetrics(st, maxTotal);
+
+      const html = `
+        <div class="slip-header">
+          <div style="font-weight:800; font-size:1.05rem;">مدرسة عمر بن الخطاب الثانوية المشتركة</div>
+          <div style="font-size:0.85rem; color:#475569;">إشراف: أ/ إيمان بغدادي &bull; إعداد الطالب: عبدالرحمن الأدهم</div>
+          <div style="margin-top:6px; font-weight:800; color:#1e3a8a;">بطاقة متابعة درجات طالب</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:0.9rem; margin-bottom:8px;">
+          <div><strong>اسم الطالب:</strong> ${escapeHTML(st.name)}</div>
+          <div><strong>المادة:</strong> ${escapeHTML(sheet.meta.subject || '—')}</div>
+          <div><strong>الفصل:</strong> ${escapeHTML(sheet.meta.className || sheet.name)}</div>
+          <div><strong>الفترة:</strong> ${escapeHTML(sheet.meta.period || '—')}</div>
+        </div>
+        <table class="slip-table">
+          <thead>
+            <tr>
+              <th>بند التقييم</th>
+              <th>الدرجة العظمى</th>
+              <th>درجة الطالب</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>الكراسة</td><td>${mg.notebook}</td><td><strong>${st.notebook}</strong></td></tr>
+            <tr><td>الواجب</td><td>${mg.homework}</td><td><strong>${st.homework}</strong></td></tr>
+            <tr><td>السلوك</td><td>${mg.behavior}</td><td><strong>${st.behavior ?? 0}</strong></td></tr>
+            <tr><td>الحضور</td><td>${mg.attendance}</td><td><strong>${st.attendance}</strong></td></tr>
+            <tr><td>التقييمات</td><td>${mg.evaluations}</td><td><strong>${st.evaluations}</strong></td></tr>
+            <tr><td>الامتحانات الشهرية</td><td>${mg.monthly}</td><td><strong>${st.monthly}</strong></td></tr>
+            <tr style="background:#eff6ff;">
+              <td><strong>المجموع الكلي</strong></td>
+              <td><strong>${maxTotal}</strong></td>
+              <td><strong>${m.total} (${m.pct}% - ${m.label})</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:0.88rem; margin-top:8px;"><strong>ملاحظات المعلم:</strong> ${escapeHTML(st.notes || 'لا توجد ملاحظات')}</div>
+        <div style="display:flex; justify-content:space-between; margin-top:20px; font-size:0.85rem; font-weight:700;">
+          <span>توقيع معلم المادة: .................</span>
+          <span>توقيع ولي الأمر: .................</span>
+        </div>
+      `;
+      document.getElementById('slipContent').innerHTML = html;
+      document.getElementById('slipModal').classList.add('open');
+    }
+
+    function closeSlipModal() {
+      document.getElementById('slipModal').classList.remove('open');
+    }
+
+    function printSingleSlip() {
+      document.body.classList.add('printing-slip');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-slip'), 300);
+    }
+
+    function printFullSheet() {
+      const sheet = getActiveSheet();
+      const maxTotal = getMaxTotal(sheet.maxGrades);
+      document.getElementById('printSubject').textContent = sheet.meta.subject || 'غير محدد';
+      document.getElementById('printClass').textContent = sheet.meta.className || sheet.name;
+      document.getElementById('printPeriod').textContent = sheet.meta.period || 'غير محدد';
+      document.getElementById('printMaxTotal').textContent = maxTotal;
+      document.getElementById('printDate').textContent = new Date().toLocaleDateString('ar-EG');
+      window.print();
+    }
+
+    function exportExcelCSV() {
+      const sheet = getActiveSheet();
+      if (sheet.students.length === 0) {
+        alert('لا يوجد طلاب في الكشف لتصديرهم.');
+        return;
+      }
+      const mg = sheet.maxGrades;
+      const maxTotal = getMaxTotal(mg);
+
+      const rows = [
+        ['مدرسة عمر بن الخطاب الثانوية المشتركة - كشف درجات أعمال السنة'],
+        ['تحت إشراف: أ/ إيمان بغدادي', 'تصميم الطالب: عبدالرحمن الأدهم'],
+        ['المادة:', sheet.meta.subject || '', 'الفصل:', sheet.meta.className || sheet.name, 'الفترة:', sheet.meta.period || ''],
+        [],
+        [
+          'م',
+          'اسم الطالب',
+          `الكراسة (${mg.notebook})`,
+          `الواجب (${mg.homework})`,
+          `السلوك (${mg.behavior})`,
+          `الحضور (${mg.attendance})`,
+          `التقييمات (${mg.evaluations})`,
+          `الامتحانات الشهرية (${mg.monthly})`,
+          `المجموع (${maxTotal})`,
+          'النسبة المئوية',
+          'التقدير',
+          'ملاحظات'
+        ]
+      ];
+
+      sheet.students.forEach((st, idx) => {
+        const m = calcStudentMetrics(st, maxTotal);
+        rows.push([
+          idx + 1,
+          st.name,
+          st.notebook,
+          st.homework,
+          st.behavior ?? 0,
+          st.attendance,
+          st.evaluations,
+          st.monthly,
+          m.total,
+          m.pct + '%',
+          m.label,
+          st.notes || ''
+        ]);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r =>
+        r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+      ).join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (sheet.meta.className || sheet.name).replace(/[\\/:*?"<>|]/g, '_');
+      a.href = url;
+      a.download = `كشف_درجات_${safeName}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportBackupJSON() {
+      saveState(true);
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `نسخة_احتياطية_درجات_عمر_بن_الخطاب_${dateStr}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.sheets) || imported.sheets.length === 0) {
+            alert('ملف النسخة الاحتياطية غير صالح.');
+            return;
+          }
+          if (!confirm('سيتم استبدال الكشوف الحالية بالبيانات الموجودة في ملف النسخة الاحتياطية. هل تريد المتابعة؟')) {
+            return;
+          }
+          appState = imported;
+          cancelEdit();
+          saveState(true);
+          applyTheme();
+          loadActiveSheetIntoUI();
+          alert('تمت استعادة النسخة الاحتياطية بنجاح!');
+        } catch (err) {
+          alert('حدث خطأ أثناء قراءة الملف. تأكد أنه ملف JSON صحيح.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    applyTheme();
+    loadActiveSheetIntoUI();
+    saveState(true);
+  </script>
+</body>
+</html>

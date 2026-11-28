@@ -13,8 +13,8 @@
       --bg-grad-1: #dbeafe;
       --bg-grad-2: #e0f2fe;
       --bg-grad-3: #eef2ff;
-      --orb-1: rgba(37, 99, 235, 0.24);
-      --orb-2: rgba(14, 165, 233, 0.22);
+      --orb-1: rgba(37, 99, 235, 0.28);
+      --orb-2: rgba(6, 182, 212, 0.25);
       --glass-bg: rgba(255, 255, 255, 0.68);
       --glass-bg-strong: rgba(255, 255, 255, 0.86);
       --glass-border: rgba(255, 255, 255, 0.75);
@@ -23,8 +23,8 @@
       --text-muted: #475569;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
-      --primary-soft: rgba(29, 78, 216, 0.11);
-      --header-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(29, 78, 216, 0.85) 58%, rgba(2, 132, 199, 0.82) 100%);
+      --primary-soft: rgba(29, 78, 216, 0.14);
+      --header-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.90) 0%, rgba(29, 78, 216, 0.88) 58%, rgba(2, 132, 199, 0.84) 100%);
       --success: #059669;
       --warning: #d97706;
       --warning-soft: rgba(245, 158, 11, 0.16);
@@ -36,45 +36,48 @@
     }
 
     /* Theme 1: Royal Sapphire Glass (Default) */
-    body[data-glass-theme="sapphire"] {
+    body[data-glass-theme="sapphire"],
+    body.theme-sapphire {
       --bg-grad-1: #dbeafe;
       --bg-grad-2: #e0f2fe;
       --bg-grad-3: #e0e7ff;
-      --orb-1: rgba(37, 99, 235, 0.26);
-      --orb-2: rgba(6, 182, 212, 0.24);
+      --orb-1: rgba(37, 99, 235, 0.28);
+      --orb-2: rgba(6, 182, 212, 0.25);
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
-      --primary-soft: rgba(29, 78, 216, 0.12);
+      --primary-soft: rgba(29, 78, 216, 0.14);
       --accent: #0284c7;
-      --header-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(29, 78, 216, 0.86) 58%, rgba(2, 132, 199, 0.82) 100%);
+      --header-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.90) 0%, rgba(29, 78, 216, 0.88) 58%, rgba(2, 132, 199, 0.84) 100%);
     }
 
     /* Theme 2: Emerald Aurora Glass */
-    body[data-glass-theme="emerald"] {
-      --bg-grad-1: #d1fae5;
-      --bg-grad-2: #ccfbf1;
-      --bg-grad-3: #ecfccb;
-      --orb-1: rgba(16, 185, 129, 0.26);
-      --orb-2: rgba(20, 184, 166, 0.24);
+    body[data-glass-theme="emerald"],
+    body.theme-emerald {
+      --bg-grad-1: #a7f3d0;
+      --bg-grad-2: #99f6e4;
+      --bg-grad-3: #d9f99d;
+      --orb-1: rgba(16, 185, 129, 0.32);
+      --orb-2: rgba(13, 148, 136, 0.28);
       --primary: #047857;
       --primary-hover: #065f46;
-      --primary-soft: rgba(4, 120, 87, 0.12);
+      --primary-soft: rgba(4, 120, 87, 0.15);
       --accent: #0d9488;
-      --header-grad: linear-gradient(135deg, rgba(6, 78, 59, 0.90) 0%, rgba(4, 120, 87, 0.86) 58%, rgba(13, 148, 136, 0.82) 100%);
+      --header-grad: linear-gradient(135deg, rgba(6, 78, 59, 0.92) 0%, rgba(4, 120, 87, 0.88) 58%, rgba(13, 148, 136, 0.84) 100%);
     }
 
     /* Theme 3: Amethyst Dusk Glass */
-    body[data-glass-theme="amethyst"] {
-      --bg-grad-1: #ede9fe;
-      --bg-grad-2: #fae8ff;
+    body[data-glass-theme="amethyst"],
+    body.theme-amethyst {
+      --bg-grad-1: #ddd6fe;
+      --bg-grad-2: #f5d0fe;
       --bg-grad-3: #e0e7ff;
-      --orb-1: rgba(124, 58, 237, 0.24);
-      --orb-2: rgba(219, 39, 119, 0.20);
+      --orb-1: rgba(124, 58, 237, 0.30);
+      --orb-2: rgba(192, 38, 211, 0.24);
       --primary: #6d28d9;
       --primary-hover: #5b21b6;
-      --primary-soft: rgba(109, 40, 217, 0.12);
+      --primary-soft: rgba(109, 40, 217, 0.15);
       --accent: #9333ea;
-      --header-grad: linear-gradient(135deg, rgba(46, 16, 101, 0.90) 0%, rgba(109, 40, 217, 0.86) 58%, rgba(147, 51, 234, 0.82) 100%);
+      --header-grad: linear-gradient(135deg, rgba(46, 16, 101, 0.92) 0%, rgba(109, 40, 217, 0.88) 58%, rgba(147, 51, 234, 0.84) 100%);
     }
 
     /* Dark Glass Modifier */
@@ -92,28 +95,34 @@
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
-    body.dark[data-glass-theme="sapphire"] {
-      --orb-1: rgba(59, 130, 246, 0.24);
-      --orb-2: rgba(14, 165, 233, 0.20);
+    body.dark[data-glass-theme="sapphire"],
+    body.dark.theme-sapphire {
+      --orb-1: rgba(59, 130, 246, 0.26);
+      --orb-2: rgba(14, 165, 233, 0.22);
       --primary: #60a5fa;
       --primary-hover: #3b82f6;
       --primary-soft: rgba(96, 165, 250, 0.16);
+      --header-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 64, 175, 0.88) 58%, rgba(3, 105, 161, 0.84) 100%);
     }
 
-    body.dark[data-glass-theme="emerald"] {
-      --orb-1: rgba(16, 185, 129, 0.24);
-      --orb-2: rgba(45, 212, 191, 0.20);
+    body.dark[data-glass-theme="emerald"],
+    body.dark.theme-emerald {
+      --orb-1: rgba(16, 185, 129, 0.28);
+      --orb-2: rgba(45, 212, 191, 0.24);
       --primary: #34d399;
       --primary-hover: #10b981;
       --primary-soft: rgba(52, 211, 153, 0.16);
+      --header-grad: linear-gradient(135deg, rgba(6, 78, 59, 0.92) 0%, rgba(4, 120, 87, 0.88) 58%, rgba(15, 118, 110, 0.84) 100%);
     }
 
-    body.dark[data-glass-theme="amethyst"] {
-      --orb-1: rgba(167, 139, 250, 0.24);
-      --orb-2: rgba(232, 121, 249, 0.20);
+    body.dark[data-glass-theme="amethyst"],
+    body.dark.theme-amethyst {
+      --orb-1: rgba(167, 139, 250, 0.28);
+      --orb-2: rgba(232, 121, 249, 0.24);
       --primary: #c084fc;
       --primary-hover: #a855f7;
       --primary-soft: rgba(192, 132, 252, 0.16);
+      --header-grad: linear-gradient(135deg, rgba(46, 16, 101, 0.92) 0%, rgba(109, 40, 217, 0.88) 58%, rgba(162, 28, 175, 0.84) 100%);
     }
 
     * {
@@ -124,7 +133,8 @@
     }
 
     body {
-      background:
+      background-color: var(--bg-grad-1);
+      background-image:
         radial-gradient(circle at 12% 10%, var(--orb-1), transparent 42%),
         radial-gradient(circle at 88% 18%, var(--orb-2), transparent 44%),
         linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%);
@@ -795,7 +805,7 @@
     }
   </style>
 </head>
-<body data-glass-theme="sapphire">
+<body data-glass-theme="sapphire" class="theme-sapphire">
 
   <div class="container">
     <!-- Top Glass Header -->
@@ -1105,7 +1115,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'omar_school_grades_v4_glass';
+    const STORAGE_KEY = 'omar_school_grades_v5_glass';
     const VALID_THEMES = ['sapphire', 'emerald', 'amethyst'];
     const MAX_GRADE_INPUT_IDS = [
       'maxNotebook',
@@ -1210,6 +1220,9 @@
       const theme = VALID_THEMES.includes(appState.glassTheme) ? appState.glassTheme : 'sapphire';
       appState.glassTheme = theme;
       document.body.setAttribute('data-glass-theme', theme);
+      document.body.classList.remove('theme-sapphire', 'theme-emerald', 'theme-amethyst');
+      document.body.classList.add('theme-' + theme);
+
       document.querySelectorAll('.theme-chip').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
       });
@@ -1872,4 +1885,4 @@
     saveState(true);
   </script>
 </body>
-  </html>
+</html>

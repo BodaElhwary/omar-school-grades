@@ -8,44 +8,112 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* Glassmorphism Palette: 3 Selectable Themes */
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: #e2e8f0;
+      --bg-grad-1: #dbeafe;
+      --bg-grad-2: #e0f2fe;
+      --bg-grad-3: #eef2ff;
+      --orb-1: rgba(37, 99, 235, 0.24);
+      --orb-2: rgba(14, 165, 233, 0.22);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-inner-border: rgba(148, 163, 184, 0.22);
       --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #1e40af;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: rgba(29, 78, 216, 0.11);
+      --header-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(29, 78, 216, 0.85) 58%, rgba(2, 132, 199, 0.82) 100%);
       --success: #059669;
-      --success-soft: #ecfdf5;
       --warning: #d97706;
-      --warning-soft: #fffbeb;
+      --warning-soft: rgba(245, 158, 11, 0.16);
       --danger: #dc2626;
-      --danger-soft: #fef2f2;
       --accent: #0284c7;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --blur: blur(16px);
+      --radius: 18px;
     }
 
+    /* Theme 1: Royal Sapphire Glass (Default) */
+    body[data-glass-theme="sapphire"] {
+      --bg-grad-1: #dbeafe;
+      --bg-grad-2: #e0f2fe;
+      --bg-grad-3: #e0e7ff;
+      --orb-1: rgba(37, 99, 235, 0.26);
+      --orb-2: rgba(6, 182, 212, 0.24);
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: rgba(29, 78, 216, 0.12);
+      --accent: #0284c7;
+      --header-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(29, 78, 216, 0.86) 58%, rgba(2, 132, 199, 0.82) 100%);
+    }
+
+    /* Theme 2: Emerald Aurora Glass */
+    body[data-glass-theme="emerald"] {
+      --bg-grad-1: #d1fae5;
+      --bg-grad-2: #ccfbf1;
+      --bg-grad-3: #ecfccb;
+      --orb-1: rgba(16, 185, 129, 0.26);
+      --orb-2: rgba(20, 184, 166, 0.24);
+      --primary: #047857;
+      --primary-hover: #065f46;
+      --primary-soft: rgba(4, 120, 87, 0.12);
+      --accent: #0d9488;
+      --header-grad: linear-gradient(135deg, rgba(6, 78, 59, 0.90) 0%, rgba(4, 120, 87, 0.86) 58%, rgba(13, 148, 136, 0.82) 100%);
+    }
+
+    /* Theme 3: Amethyst Dusk Glass */
+    body[data-glass-theme="amethyst"] {
+      --bg-grad-1: #ede9fe;
+      --bg-grad-2: #fae8ff;
+      --bg-grad-3: #e0e7ff;
+      --orb-1: rgba(124, 58, 237, 0.24);
+      --orb-2: rgba(219, 39, 119, 0.20);
+      --primary: #6d28d9;
+      --primary-hover: #5b21b6;
+      --primary-soft: rgba(109, 40, 217, 0.12);
+      --accent: #9333ea;
+      --header-grad: linear-gradient(135deg, rgba(46, 16, 101, 0.90) 0%, rgba(109, 40, 217, 0.86) 58%, rgba(147, 51, 234, 0.82) 100%);
+    }
+
+    /* Dark Glass Modifier */
     body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
+      --bg-grad-1: #090d16;
+      --bg-grad-2: #0f172a;
+      --bg-grad-3: #111827;
+      --glass-bg: rgba(17, 24, 39, 0.64);
+      --glass-bg-strong: rgba(15, 23, 42, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-inner-border: rgba(255, 255, 255, 0.08);
       --text: #f8fafc;
       --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.15);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.15);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.15);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    body.dark[data-glass-theme="sapphire"] {
+      --orb-1: rgba(59, 130, 246, 0.24);
+      --orb-2: rgba(14, 165, 233, 0.20);
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+    }
+
+    body.dark[data-glass-theme="emerald"] {
+      --orb-1: rgba(16, 185, 129, 0.24);
+      --orb-2: rgba(45, 212, 191, 0.20);
+      --primary: #34d399;
+      --primary-hover: #10b981;
+      --primary-soft: rgba(52, 211, 153, 0.16);
+    }
+
+    body.dark[data-glass-theme="amethyst"] {
+      --orb-1: rgba(167, 139, 250, 0.24);
+      --orb-2: rgba(232, 121, 249, 0.20);
+      --primary: #c084fc;
+      --primary-hover: #a855f7;
+      --primary-soft: rgba(192, 132, 252, 0.16);
     }
 
     * {
@@ -56,27 +124,35 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 10%, var(--orb-1), transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--orb-2), transparent 44%),
+        linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
-      transition: background 0.25s ease, color 0.25s ease;
-      padding-bottom: 40px;
+      transition: background 0.35s ease, color 0.25s ease;
+      padding-bottom: 44px;
+      min-height: 100vh;
     }
 
     .container {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 18px;
     }
 
-    /* Header */
+    /* Glass Header */
     .top-header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0284c7 100%);
+      background: var(--header-grad);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
       border-radius: var(--radius);
       padding: 22px 26px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -85,7 +161,7 @@
     }
 
     .school-info h1 {
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
@@ -104,7 +180,9 @@
 
     .badge {
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -122,7 +200,8 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.22);
+      backdrop-filter: blur(8px);
       border: 1px solid rgba(167, 243, 208, 0.45);
       color: #ecfdf5;
       padding: 5px 13px;
@@ -148,12 +227,50 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
+
+    /* 3 Glass Theme Picker */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .theme-chip {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .theme-chip:hover { transform: translateY(-1px); }
+    .theme-chip.active {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .chip-sapphire { background: linear-gradient(135deg, #2563eb, #0284c7); }
+    .chip-emerald { background: linear-gradient(135deg, #059669, #0d9488); }
+    .chip-amethyst { background: linear-gradient(135deg, #7c3aed, #c026d3); }
 
     /* Buttons */
     .btn {
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 9px 15px;
       font-size: 0.88rem;
       font-weight: 700;
@@ -168,7 +285,7 @@
 
     .btn:active { transform: scale(0.98); }
 
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px var(--primary-soft); }
     .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-success { background: var(--success); color: #fff; }
@@ -181,14 +298,18 @@
     .btn-danger:hover { filter: brightness(1.08); }
 
     .btn-outline {
-      background: var(--surface);
+      background: var(--glass-bg-strong);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--glass-inner-border);
     }
-    .btn-outline:hover { background: var(--surface-2); }
+    .btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); }
 
     .btn-glass {
       background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.3);
     }
@@ -197,16 +318,18 @@
     .btn-sm {
       padding: 5px 10px;
       font-size: 0.8rem;
-      border-radius: 8px;
+      border-radius: 9px;
     }
 
-    /* Cards & Grid */
+    /* Glass Cards */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       border-radius: var(--radius);
       padding: 18px 20px;
-      box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
 
@@ -218,7 +341,7 @@
       gap: 10px;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-inner-border);
     }
 
     .card-title {
@@ -248,10 +371,10 @@
     }
 
     select, input[type="text"], input[type="number"] {
-      background: var(--surface-2);
+      background: var(--glass-bg-strong);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--glass-inner-border);
+      border-radius: 11px;
       padding: 8px 12px;
       font-size: 0.9rem;
       font-weight: 600;
@@ -262,6 +385,12 @@
     select:focus, input:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    input[disabled], input:read-only {
+      opacity: 0.72;
+      cursor: not-allowed;
+      background: rgba(148, 163, 184, 0.14);
     }
 
     .sheet-select {
@@ -276,7 +405,7 @@
       gap: 12px;
     }
 
-    .grid-6 {
+    .grid-7 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 10px;
@@ -301,10 +430,36 @@
     .max-total-pill {
       background: var(--primary-soft);
       color: var(--primary);
-      padding: 5px 12px;
+      border: 1px solid var(--glass-inner-border);
+      padding: 5px 14px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.88rem;
+    }
+
+    .max-total-pill.mismatch {
+      background: rgba(220, 38, 38, 0.14);
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+
+    .grades-lock-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--warning-soft);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grades-lock-note.active {
+      display: flex;
     }
 
     /* Edit Banner */
@@ -314,7 +469,7 @@
       border: 1px solid var(--warning);
       color: var(--text);
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       margin-bottom: 12px;
       justify-content: space-between;
       align-items: center;
@@ -326,7 +481,7 @@
       display: flex;
     }
 
-    /* Stats Summary */
+    /* Glass Stats Summary */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -335,12 +490,14 @@
     }
 
     .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border-radius: 15px;
       padding: 12px 14px;
       text-align: center;
-      box-shadow: var(--shadow);
     }
 
     .stat-box .num {
@@ -388,25 +545,26 @@
     /* Table */
     .table-wrap {
       overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      border: 1px solid var(--glass-inner-border);
+      background: var(--glass-bg-strong);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 920px;
-      font-size: 0.9rem;
+      min-width: 1040px;
+      font-size: 0.89rem;
     }
 
     thead {
-      background: var(--surface-2);
+      background: var(--primary-soft);
     }
 
     th, td {
-      padding: 11px 10px;
+      padding: 10px 9px;
       text-align: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-inner-border);
     }
 
     th {
@@ -417,15 +575,15 @@
 
     th small {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     td.student-name {
       text-align: right;
       font-weight: 700;
-      min-width: 180px;
+      min-width: 170px;
     }
 
     tbody tr:hover {
@@ -469,7 +627,9 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 1000;
       align-items: center;
       justify-content: center;
@@ -481,19 +641,21 @@
     }
 
     .modal-box {
-      background: var(--surface);
+      background: var(--glass-bg-strong);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 520px;
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      max-width: 540px;
       width: 100%;
       padding: 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
     }
 
     .slip-card {
       border: 2px solid #1e3a8a;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       background: #fff;
       color: #0f172a;
@@ -515,7 +677,7 @@
 
     .slip-table th, .slip-table td {
       border: 1px solid #cbd5e1;
-      padding: 7px 10px;
+      padding: 6px 10px;
       color: #0f172a;
     }
 
@@ -523,7 +685,6 @@
       background: #eff6ff;
     }
 
-    /* Official Print Header & Footer (hidden on screen) */
     .print-only-header, .print-only-footer {
       display: none;
     }
@@ -536,7 +697,6 @@
       font-weight: 700;
     }
 
-    /* Print Rules */
     @media print {
       body {
         background: #fff !important;
@@ -551,6 +711,8 @@
         padding: 0;
       }
       .card {
+        background: #fff !important;
+        backdrop-filter: none !important;
         box-shadow: none !important;
         border: none !important;
         padding: 0 !important;
@@ -573,22 +735,25 @@
       }
       .print-meta {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
+        gap: 8px;
         font-weight: 700;
         font-size: 0.92rem;
       }
       .table-wrap {
         border: 1px solid #000;
+        background: #fff !important;
         overflow: visible;
       }
       table {
         min-width: unset;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
       th, td {
         border: 1px solid #000 !important;
         color: #000 !important;
-        padding: 6px 8px;
+        padding: 5px 7px;
       }
       th small { color: #000 !important; }
       .print-only-footer {
@@ -609,7 +774,6 @@
         padding-top: 4px;
       }
 
-      /* Single Student Slip Print Mode */
       body.printing-slip .container {
         display: none !important;
       }
@@ -631,14 +795,14 @@
     }
   </style>
 </head>
-<body>
+<body data-glass-theme="sapphire">
 
   <div class="container">
-    <!-- Top Header -->
+    <!-- Top Glass Header -->
     <header class="top-header">
       <div class="school-info">
         <h1>مدرسة عمر بن الخطاب الثانوية المشتركة</h1>
-        <div class="subtitle">نظام رصد ومتابعة درجات أعمال السنة والتقييم المستمر</div>
+        <div class="subtitle">نظام رصد ومتابعة درجات أعمال السنة والامتحانات</div>
         <div class="credits-badges">
           <span class="badge">تحت إشراف: أ/ إيمان بغدادي</span>
           <span class="badge">تصميم وتطوير الطالب: عبدالرحمن الأدهم</span>
@@ -650,7 +814,15 @@
           <span id="saveStatusText">تم الحفظ تلقائيًا</span>
         </div>
         <div class="quick-toggles">
-          <button type="button" class="btn btn-glass btn-sm" onclick="toggleTheme()" id="themeBtn">🌙 الوضع الليلي</button>
+          <!-- 3 Glass Themes Selector -->
+          <div class="theme-switcher" title="اختر لون الثيم الزجاجي">
+            <span style="font-size:0.78rem; font-weight:700; margin-left:2px;">الثيم:</span>
+            <button type="button" class="theme-chip chip-sapphire active" data-theme="sapphire" onclick="setGlassTheme('sapphire')">💎 أزرق</button>
+            <button type="button" class="theme-chip chip-emerald" data-theme="emerald" onclick="setGlassTheme('emerald')">🌿 زمردي</button>
+            <button type="button" class="theme-chip chip-amethyst" data-theme="amethyst" onclick="setGlassTheme('amethyst')">🔮 بنفسجي</button>
+          </div>
+
+          <button type="button" class="btn btn-glass btn-sm" onclick="toggleDarkMode()" id="darkBtn">🌙 داكن</button>
           <button type="button" class="btn btn-glass btn-sm" onclick="exportBackupJSON()">💾 نسخة احتياطية</button>
           <button type="button" class="btn btn-glass btn-sm" onclick="document.getElementById('importFile').click()">📂 استعادة نسخة</button>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
@@ -672,11 +844,15 @@
       </div>
     </section>
 
-    <!-- Sheet Metadata & Max Grades -->
-    <section class="card no-print">
+    <!-- Sheet Metadata & Editable Max Grades -->
+    <section class="card no-print" id="gradesConfigCard">
       <div class="card-header">
         <div class="card-title">📋 بيانات الكشف وتوزيع الدرجات العظمى</div>
-        <div class="max-total-pill">المجموع الكلي: <span id="maxTotalDisplay">100</span> درجة</div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-warning btn-sm" id="toggleEditGradesBtn" onclick="toggleGradeDistributionEdit()">🔒 تعديل قيمة الدرجات</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetDefaultDistribution100()">↺ ضبط التوزيع القياسي (100)</button>
+          <div class="max-total-pill" id="maxTotalPill">المجموع الكلي: <span id="maxTotalDisplay">100</span> درجة</div>
+        </div>
       </div>
 
       <div class="grid-3" style="margin-bottom: 14px;">
@@ -689,12 +865,12 @@
           <input type="text" id="metaClass" placeholder="مثال: الصف الأول الثانوي - فصل 1/1" oninput="updateMeta()" />
         </div>
         <div class="field">
-          <label for="metaPeriod">الشهر / الفترة الدراسية</label>
-          <input type="text" id="metaPeriod" placeholder="مثال: شهر نوفمبر 2026 / الفصل الدراسي الأول" oninput="updateMeta()" />
+          <label for="metaPeriod">الشهر / الترم الدراسي</label>
+          <input type="text" id="metaPeriod" placeholder="مثال: الترم الأول 2026 / شهر نوفمبر" oninput="updateMeta()" />
         </div>
       </div>
 
-      <div class="grid-6">
+      <div class="grid-7" id="maxGradesInputsGrid">
         <div class="field">
           <label for="maxNotebook">عظمى الكراسة</label>
           <input type="number" id="maxNotebook" min="0" step="0.5" oninput="updateMaxGrades()" />
@@ -716,9 +892,18 @@
           <input type="number" id="maxEvaluations" min="0" step="0.5" oninput="updateMaxGrades()" />
         </div>
         <div class="field">
-          <label for="maxMonthly">عظمى الامتحانات الشهرية</label>
+          <label for="maxMonthly">عظمى امتحانين الشهر</label>
           <input type="number" id="maxMonthly" min="0" step="0.5" oninput="updateMaxGrades()" />
         </div>
+        <div class="field">
+          <label for="maxTermExam">عظمى امتحان الترم</label>
+          <input type="number" id="maxTermExam" min="0" step="0.5" oninput="updateMaxGrades()" />
+        </div>
+      </div>
+
+      <div class="grades-lock-note" id="gradesLockNote">
+        <span>✏️ وضع تعديل قيمة الدرجات مفعل: يمكنك الآن كتابة الدرجة العظمى لكل بند حسب تعليمات المدرس، ويتم التحديث فورًا.</span>
+        <button type="button" class="btn btn-success btn-sm" onclick="finishGradeDistributionEdit()">✓ اعتماد وحفظ التوزيع</button>
       </div>
     </section>
 
@@ -745,7 +930,7 @@
           </div>
         </div>
 
-        <div class="grid-6" style="margin-bottom: 14px;">
+        <div class="grid-7" style="margin-bottom: 14px;">
           <div class="field">
             <label for="inNotebook">الكراسة <span id="lblMaxNotebook"></span></label>
             <input type="number" id="inNotebook" min="0" step="0.5" required />
@@ -767,8 +952,12 @@
             <input type="number" id="inEvaluations" min="0" step="0.5" required />
           </div>
           <div class="field">
-            <label for="inMonthly">الامتحانات الشهرية <span id="lblMaxMonthly"></span></label>
+            <label for="inMonthly">امتحانين الشهر <span id="lblMaxMonthly"></span></label>
             <input type="number" id="inMonthly" min="0" step="0.5" required />
+          </div>
+          <div class="field">
+            <label for="inTermExam">امتحان الترم <span id="lblMaxTermExam"></span></label>
+            <input type="number" id="inTermExam" min="0" step="0.5" required />
           </div>
         </div>
 
@@ -810,7 +999,6 @@
 
     <!-- Main Grades Table Card -->
     <section class="card">
-      <!-- Official Print Header -->
       <div class="print-only-header">
         <div class="print-header-top">
           <div>
@@ -818,7 +1006,7 @@
             <strong>مدرسة عمر بن الخطاب الثانوية المشتركة</strong>
           </div>
           <div style="text-align:center;">
-            <strong style="font-size:1.15rem;">كشف رصد درجات أعمال السنة</strong><br>
+            <strong style="font-size:1.15rem;">كشف رصد درجات أعمال السنة والامتحانات</strong><br>
             <span>تحت إشراف: أ/ إيمان بغدادي</span>
           </div>
           <div style="text-align:left;">
@@ -829,12 +1017,11 @@
         <div class="print-meta">
           <span>المادة: <span id="printSubject">—</span></span>
           <span>الصف / الفصل: <span id="printClass">—</span></span>
-          <span>الفترة / الشهر: <span id="printPeriod">—</span></span>
+          <span>الفترة / الترم: <span id="printPeriod">—</span></span>
           <span>النهاية العظمى: <span id="printMaxTotal">100</span></span>
         </div>
       </div>
 
-      <!-- Toolbar -->
       <div class="toolbar no-print">
         <div class="search-box">
           <input type="text" id="searchInput" placeholder="🔍 ابحث باسم الطالب..." oninput="renderTable()" />
@@ -861,7 +1048,6 @@
         </div>
       </div>
 
-      <!-- Table -->
       <div class="table-wrap">
         <table>
           <thead>
@@ -873,7 +1059,8 @@
               <th>السلوك<small id="thBehavior"></small></th>
               <th>الحضور<small id="thAttendance"></small></th>
               <th>التقييمات<small id="thEvaluations"></small></th>
-              <th>الامتحانات الشهرية<small id="thMonthly"></small></th>
+              <th>امتحانين الشهر<small id="thMonthly"></small></th>
+              <th>امتحان الترم<small id="thTermExam"></small></th>
               <th>المجموع<small id="thTotal"></small></th>
               <th>النسبة</th>
               <th>التقدير</th>
@@ -885,7 +1072,6 @@
         </table>
       </div>
 
-      <!-- Official Print Signatures -->
       <div class="print-only-footer">
         <div class="sig-box">
           <div>معلم المادة</div>
@@ -919,9 +1105,34 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'omar_school_grades_v2';
+    const STORAGE_KEY = 'omar_school_grades_v4_glass';
+    const VALID_THEMES = ['sapphire', 'emerald', 'amethyst'];
+    const MAX_GRADE_INPUT_IDS = [
+      'maxNotebook',
+      'maxHomework',
+      'maxBehavior',
+      'maxAttendance',
+      'maxEvaluations',
+      'maxMonthly',
+      'maxTermExam'
+    ];
+
     let editingStudentId = null;
+    let isEditingGradeDistribution = false;
     let saveTimer = null;
+
+    function getDefaultMaxGrades() {
+      // Total = 100: termExam (30) + monthly (15) + evaluations (15) + continuous (40: 10+10+10+10)
+      return {
+        notebook: 10,
+        homework: 10,
+        behavior: 10,
+        attendance: 10,
+        evaluations: 15,
+        monthly: 15,
+        termExam: 30
+      };
+    }
 
     function createDefaultSheet(name = 'الكشف الأول - أولى ثانوي') {
       return {
@@ -932,14 +1143,7 @@
           className: '',
           period: ''
         },
-        maxGrades: {
-          notebook: 15,
-          homework: 15,
-          behavior: 10,
-          attendance: 10,
-          evaluations: 20,
-          monthly: 30
-        },
+        maxGrades: getDefaultMaxGrades(),
         students: []
       };
     }
@@ -960,7 +1164,8 @@
       }
       const initial = createDefaultSheet();
       return {
-        theme: 'light',
+        glassTheme: 'sapphire',
+        dark: false,
         activeSheetId: initial.id,
         sheets: [initial]
       };
@@ -1001,28 +1206,73 @@
       if (document.visibilityState === 'hidden') saveState(true);
     });
 
+    function applyAppearance() {
+      const theme = VALID_THEMES.includes(appState.glassTheme) ? appState.glassTheme : 'sapphire';
+      appState.glassTheme = theme;
+      document.body.setAttribute('data-glass-theme', theme);
+      document.querySelectorAll('.theme-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
+      });
+
+      const isDark = Boolean(appState.dark);
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('darkBtn').textContent = isDark ? '☀️ نهاري' : '🌙 داكن';
+    }
+
+    function setGlassTheme(theme) {
+      if (!VALID_THEMES.includes(theme)) return;
+      appState.glassTheme = theme;
+      applyAppearance();
+      saveState(true);
+    }
+
+    function toggleDarkMode() {
+      appState.dark = !appState.dark;
+      applyAppearance();
+      saveState(true);
+    }
+
+    function syncGradeDistributionLockUI() {
+      MAX_GRADE_INPUT_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !isEditingGradeDistribution;
+      });
+      const btn = document.getElementById('toggleEditGradesBtn');
+      const note = document.getElementById('gradesLockNote');
+      if (btn) {
+        btn.textContent = isEditingGradeDistribution ? '🔓 إنهاء تعديل الدرجات' : '🔒 تعديل قيمة الدرجات';
+        btn.className = isEditingGradeDistribution ? 'btn btn-success btn-sm' : 'btn btn-warning btn-sm';
+      }
+      if (note) {
+        note.classList.toggle('active', isEditingGradeDistribution);
+      }
+    }
+
+    function toggleGradeDistributionEdit() {
+      isEditingGradeDistribution = !isEditingGradeDistribution;
+      syncGradeDistributionLockUI();
+      if (isEditingGradeDistribution) {
+        document.getElementById('maxNotebook').focus();
+      } else {
+        saveState(true);
+      }
+    }
+
+    function finishGradeDistributionEdit() {
+      isEditingGradeDistribution = false;
+      syncGradeDistributionLockUI();
+      saveState(true);
+    }
+
     function getActiveSheet() {
       let sheet = appState.sheets.find(s => s.id === appState.activeSheetId);
       if (!sheet) {
         sheet = appState.sheets[0];
         appState.activeSheetId = sheet.id;
       }
-      if (typeof sheet.maxGrades.behavior !== 'number') {
-        sheet.maxGrades.behavior = 10;
-      }
+      const defaults = getDefaultMaxGrades();
+      sheet.maxGrades = { ...defaults, ...(sheet.maxGrades || {}) };
       return sheet;
-    }
-
-    function applyTheme() {
-      const isDark = appState.theme === 'dark';
-      document.body.classList.toggle('dark', isDark);
-      document.getElementById('themeBtn').textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
-    }
-
-    function toggleTheme() {
-      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      saveState(true);
     }
 
     function renderSheetSelector() {
@@ -1045,7 +1295,7 @@
     }
 
     function createNewSheet() {
-      const name = prompt('أدخل اسم الكشف أو الفصل الجديد (مثال: أولى ثانوي 1/2 - نوفمبر):');
+      const name = prompt('أدخل اسم الكشف أو الفصل الجديد (مثال: أولى ثانوي 1/2 - الترم الأول):');
       if (!name || !name.trim()) return;
       const newSheet = createDefaultSheet(name.trim());
       const current = getActiveSheet();
@@ -1109,9 +1359,18 @@
       document.getElementById('maxAttendance').value = sheet.maxGrades.attendance;
       document.getElementById('maxEvaluations').value = sheet.maxGrades.evaluations;
       document.getElementById('maxMonthly').value = sheet.maxGrades.monthly;
+      document.getElementById('maxTermExam').value = sheet.maxGrades.termExam;
 
+      syncGradeDistributionLockUI();
       syncMaxLabels();
       renderTable();
+    }
+
+    function resetDefaultDistribution100() {
+      const sheet = getActiveSheet();
+      sheet.maxGrades = getDefaultMaxGrades();
+      loadActiveSheetIntoUI();
+      saveState(true);
     }
 
     function updateMeta() {
@@ -1123,27 +1382,32 @@
     }
 
     function getMaxTotal(mg) {
-      return (
+      return Number((
         (Number(mg.notebook) || 0) +
         (Number(mg.homework) || 0) +
         (Number(mg.behavior) || 0) +
         (Number(mg.attendance) || 0) +
         (Number(mg.evaluations) || 0) +
-        (Number(mg.monthly) || 0)
-      );
+        (Number(mg.monthly) || 0) +
+        (Number(mg.termExam) || 0)
+      ).toFixed(2));
     }
 
     function syncMaxLabels() {
       const mg = getActiveSheet().maxGrades;
       const total = getMaxTotal(mg);
 
+      const pill = document.getElementById('maxTotalPill');
       document.getElementById('maxTotalDisplay').textContent = total;
+      pill.classList.toggle('mismatch', total !== 100);
+
       document.getElementById('lblMaxNotebook').textContent = `(من ${mg.notebook})`;
       document.getElementById('lblMaxHomework').textContent = `(من ${mg.homework})`;
       document.getElementById('lblMaxBehavior').textContent = `(من ${mg.behavior})`;
       document.getElementById('lblMaxAttendance').textContent = `(من ${mg.attendance})`;
       document.getElementById('lblMaxEvaluations').textContent = `(من ${mg.evaluations})`;
       document.getElementById('lblMaxMonthly').textContent = `(من ${mg.monthly})`;
+      document.getElementById('lblMaxTermExam').textContent = `(من ${mg.termExam})`;
 
       document.getElementById('thNotebook').textContent = `(${mg.notebook})`;
       document.getElementById('thHomework').textContent = `(${mg.homework})`;
@@ -1151,6 +1415,7 @@
       document.getElementById('thAttendance').textContent = `(${mg.attendance})`;
       document.getElementById('thEvaluations').textContent = `(${mg.evaluations})`;
       document.getElementById('thMonthly').textContent = `(${mg.monthly})`;
+      document.getElementById('thTermExam').textContent = `(${mg.termExam})`;
       document.getElementById('thTotal').textContent = `(${total})`;
 
       document.getElementById('inNotebook').max = mg.notebook;
@@ -1159,6 +1424,7 @@
       document.getElementById('inAttendance').max = mg.attendance;
       document.getElementById('inEvaluations').max = mg.evaluations;
       document.getElementById('inMonthly').max = mg.monthly;
+      document.getElementById('inTermExam').max = mg.termExam;
     }
 
     function updateMaxGrades() {
@@ -1169,7 +1435,8 @@
         behavior: Math.max(0, parseFloat(document.getElementById('maxBehavior').value) || 0),
         attendance: Math.max(0, parseFloat(document.getElementById('maxAttendance').value) || 0),
         evaluations: Math.max(0, parseFloat(document.getElementById('maxEvaluations').value) || 0),
-        monthly: Math.max(0, parseFloat(document.getElementById('maxMonthly').value) || 0)
+        monthly: Math.max(0, parseFloat(document.getElementById('maxMonthly').value) || 0),
+        termExam: Math.max(0, parseFloat(document.getElementById('maxTermExam').value) || 0)
       };
       syncMaxLabels();
       saveState();
@@ -1184,6 +1451,7 @@
       document.getElementById('inAttendance').value = mg.attendance;
       document.getElementById('inEvaluations').value = mg.evaluations;
       document.getElementById('inMonthly').value = mg.monthly;
+      document.getElementById('inTermExam').value = mg.termExam;
     }
 
     function handleStudentSubmit(e) {
@@ -1200,7 +1468,8 @@
         behavior: parseFloat(document.getElementById('inBehavior').value) || 0,
         attendance: parseFloat(document.getElementById('inAttendance').value) || 0,
         evaluations: parseFloat(document.getElementById('inEvaluations').value) || 0,
-        monthly: parseFloat(document.getElementById('inMonthly').value) || 0
+        monthly: parseFloat(document.getElementById('inMonthly').value) || 0,
+        termExam: parseFloat(document.getElementById('inTermExam').value) || 0
       };
 
       const checks = [
@@ -1209,7 +1478,8 @@
         ['السلوك', grades.behavior, mg.behavior],
         ['الحضور', grades.attendance, mg.attendance],
         ['التقييمات', grades.evaluations, mg.evaluations],
-        ['الامتحانات الشهرية', grades.monthly, mg.monthly]
+        ['امتحانين الشهر', grades.monthly, mg.monthly],
+        ['امتحان الترم', grades.termExam, mg.termExam]
       ];
       for (const [label, val, max] of checks) {
         if (val < 0 || val > max) {
@@ -1255,12 +1525,13 @@
       editingStudentId = id;
       document.getElementById('studentName').value = st.name;
       document.getElementById('studentNotes').value = st.notes || '';
-      document.getElementById('inNotebook').value = st.notebook;
-      document.getElementById('inHomework').value = st.homework;
+      document.getElementById('inNotebook').value = st.notebook ?? 0;
+      document.getElementById('inHomework').value = st.homework ?? 0;
       document.getElementById('inBehavior').value = st.behavior ?? 0;
-      document.getElementById('inAttendance').value = st.attendance;
-      document.getElementById('inEvaluations').value = st.evaluations;
-      document.getElementById('inMonthly').value = st.monthly;
+      document.getElementById('inAttendance').value = st.attendance ?? 0;
+      document.getElementById('inEvaluations').value = st.evaluations ?? 0;
+      document.getElementById('inMonthly').value = st.monthly ?? 0;
+      document.getElementById('inTermExam').value = st.termExam ?? 0;
 
       document.getElementById('editBanner').classList.add('active');
       document.getElementById('editingStudentName').textContent = st.name;
@@ -1314,7 +1585,8 @@
         (Number(st.behavior) || 0) +
         (Number(st.attendance) || 0) +
         (Number(st.evaluations) || 0) +
-        (Number(st.monthly) || 0);
+        (Number(st.monthly) || 0) +
+        (Number(st.termExam) || 0);
 
       const pct = maxTotal > 0 ? (total / maxTotal) * 100 : 0;
 
@@ -1377,7 +1649,7 @@
 
       const tbody = document.getElementById('studentsTbody');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="13" class="empty-state">لا يوجد طلاب مطابقون للعرض حاليًا. أضف طلابًا من النموذج أعلاه ليتم حفظهم تلقائيًا.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="14" class="empty-state">لا يوجد طلاب مطابقون للعرض حاليًا. أضف طلابًا من النموذج أعلاه ليتم حفظهم تلقائيًا.</td></tr>`;
         return;
       }
 
@@ -1385,12 +1657,13 @@
         <tr class="${st.id === editingStudentId ? 'editing-row' : ''}">
           <td>${idx + 1}</td>
           <td class="student-name">${escapeHTML(st.name)}</td>
-          <td>${st.notebook}</td>
-          <td>${st.homework}</td>
+          <td>${st.notebook ?? 0}</td>
+          <td>${st.homework ?? 0}</td>
           <td>${st.behavior ?? 0}</td>
-          <td>${st.attendance}</td>
-          <td>${st.evaluations}</td>
-          <td>${st.monthly}</td>
+          <td>${st.attendance ?? 0}</td>
+          <td>${st.evaluations ?? 0}</td>
+          <td>${st.monthly ?? 0}</td>
+          <td><strong>${st.termExam ?? 0}</strong></td>
           <td><strong>${st.metrics.total}</strong> / ${maxTotal}</td>
           <td><strong>${st.metrics.pct}%</strong></td>
           <td><span class="grade-pill ${st.metrics.css}">${st.metrics.label}</span></td>
@@ -1443,12 +1716,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>الكراسة</td><td>${mg.notebook}</td><td><strong>${st.notebook}</strong></td></tr>
-            <tr><td>الواجب</td><td>${mg.homework}</td><td><strong>${st.homework}</strong></td></tr>
+            <tr><td>الكراسة</td><td>${mg.notebook}</td><td><strong>${st.notebook ?? 0}</strong></td></tr>
+            <tr><td>الواجب</td><td>${mg.homework}</td><td><strong>${st.homework ?? 0}</strong></td></tr>
             <tr><td>السلوك</td><td>${mg.behavior}</td><td><strong>${st.behavior ?? 0}</strong></td></tr>
-            <tr><td>الحضور</td><td>${mg.attendance}</td><td><strong>${st.attendance}</strong></td></tr>
-            <tr><td>التقييمات</td><td>${mg.evaluations}</td><td><strong>${st.evaluations}</strong></td></tr>
-            <tr><td>الامتحانات الشهرية</td><td>${mg.monthly}</td><td><strong>${st.monthly}</strong></td></tr>
+            <tr><td>الحضور</td><td>${mg.attendance}</td><td><strong>${st.attendance ?? 0}</strong></td></tr>
+            <tr><td>التقييمات</td><td>${mg.evaluations}</td><td><strong>${st.evaluations ?? 0}</strong></td></tr>
+            <tr><td>امتحانين الشهر</td><td>${mg.monthly}</td><td><strong>${st.monthly ?? 0}</strong></td></tr>
+            <tr><td>امتحان الترم</td><td>${mg.termExam}</td><td><strong>${st.termExam ?? 0}</strong></td></tr>
             <tr style="background:#eff6ff;">
               <td><strong>المجموع الكلي</strong></td>
               <td><strong>${maxTotal}</strong></td>
@@ -1497,7 +1771,7 @@
       const maxTotal = getMaxTotal(mg);
 
       const rows = [
-        ['مدرسة عمر بن الخطاب الثانوية المشتركة - كشف درجات أعمال السنة'],
+        ['مدرسة عمر بن الخطاب الثانوية المشتركة - كشف درجات أعمال السنة والامتحانات'],
         ['تحت إشراف: أ/ إيمان بغدادي', 'تصميم الطالب: عبدالرحمن الأدهم'],
         ['المادة:', sheet.meta.subject || '', 'الفصل:', sheet.meta.className || sheet.name, 'الفترة:', sheet.meta.period || ''],
         [],
@@ -1509,7 +1783,8 @@
           `السلوك (${mg.behavior})`,
           `الحضور (${mg.attendance})`,
           `التقييمات (${mg.evaluations})`,
-          `الامتحانات الشهرية (${mg.monthly})`,
+          `امتحانين الشهر (${mg.monthly})`,
+          `امتحان الترم (${mg.termExam})`,
           `المجموع (${maxTotal})`,
           'النسبة المئوية',
           'التقدير',
@@ -1522,12 +1797,13 @@
         rows.push([
           idx + 1,
           st.name,
-          st.notebook,
-          st.homework,
+          st.notebook ?? 0,
+          st.homework ?? 0,
           st.behavior ?? 0,
-          st.attendance,
-          st.evaluations,
-          st.monthly,
+          st.attendance ?? 0,
+          st.evaluations ?? 0,
+          st.monthly ?? 0,
+          st.termExam ?? 0,
           m.total,
           m.pct + '%',
           m.label,
@@ -1535,14 +1811,15 @@
         ]);
       });
 
-      const csvContent = '\uFEFF' + rows.map(r =>
+      const csvContent = '﻿' + rows.map(r =>
         r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
-      ).join('\n');
+      ).join('
+');
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const safeName = (sheet.meta.className || sheet.name).replace(/[\\/:*?"<>|]/g, '_');
+      const safeName = (sheet.meta.className || sheet.name).replace(/[\/:*?"<>|]/g, '_');
       a.href = url;
       a.download = `كشف_درجات_${safeName}.csv`;
       a.click();
@@ -1578,7 +1855,7 @@
           appState = imported;
           cancelEdit();
           saveState(true);
-          applyTheme();
+          applyAppearance();
           loadActiveSheetIntoUI();
           alert('تمت استعادة النسخة الاحتياطية بنجاح!');
         } catch (err) {
@@ -1590,9 +1867,9 @@
       reader.readAsText(file);
     }
 
-    applyTheme();
+    applyAppearance();
     loadActiveSheetIntoUI();
     saveState(true);
   </script>
 </body>
-</html>
+  </html>
